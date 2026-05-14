@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Paleta Oficial Jasmin - Direção Artística V16 */
+    --chocolate-deep: #1A0F0F;
+    --plum-dark: #2D1B1B;
+    --plum-medium: #4B2E39;
+    --purple-grey: #6E5B8C;
+    --lilac-soft: #DCCFE6;
+    --creme-warm: #F6F1EB;
+    
+    /* Effects */
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --shadow-deep: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --glow-lilac: 0 0 20px rgba(220, 207, 230, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--chocolate-deep);
+    color: var(--creme-warm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Living Background: A Alma do App */
+.mobile-shell {
+    width: 390px;
+    height: 844px;
+    background: radial-gradient(circle at top right, #3A2630 0%, var(--chocolate-deep) 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 100px rgba(0,0,0,0.8);
+    border-radius: 44px;
+    border: 8px solid #221515;
+}
+
+.mobile-shell::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: var(--purple-grey);
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+    animation: pulseGlow 8s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { opacity: 0.1; transform: scale(1); }
+    to { opacity: 0.25; transform: scale(1.2); }
+}
+
+/* Content Area */
+.content-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 140px;
+    scrollbar-width: none;
+}
+.content-wrapper::-webkit-scrollbar { display: none; }
+
+/* Branding: Logo Protagonista */
+.brand-hero {
+    padding: 40px 0 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-main {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 0 15px rgba(220, 207, 230, 0.4));
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.brand-hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--creme-warm);
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.brand-hero p {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    font-weight: 600;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-deep);
+}
+
+/* Hero Section: O "Momento" do App */
+.hero-impact {
+    padding: 20px 0;
+    position: relative;
+}
+
+.hero-impact h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+/* Navbar: Fio de Vidro Reto */
+.bottom-nav {
+    height: 90px;
+    background: rgba(26, 15, 15, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--creme-warm);
+    opacity: 0.35;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item.active {
+    opacity: 1;
+    transform: translateY(-4px);
+}
+
+.nav-item i {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.5px;
+}
+
+.nav-item span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Mood Grid: Glow & Depth */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.mood-btn {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s;
+}
+
+.mood-btn.active {
+    background: var(--purple-grey);
+    border-color: var(--lilac-soft);
+    box-shadow: 0 0 25px rgba(110, 91, 140, 0.4);
+    transform: scale(1.1);
+}
+
+/* Cycle Premium View */
+.cycle-premium {
+    position: relative;
+    padding: 30px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cycle-visual {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    background: conic-gradient(from 0deg, var(--purple-grey) 0%, transparent 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+}
+
+.cycle-visual::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--plum-dark);
+    border-radius: 50%;
+}
+
+.cycle-data {
+    position: relative;
+    z-index: 2;
+}
+
+/* O Ciruja: Detalhes Vivos */
+.ciruja-mini {
+    position: fixed;
+    top: 45px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Animação de Pétalas */
+.petal-rise {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 2000;
+    animation: petalFlow 3s ease-out forwards;
+}
+
+@keyframes petalFlow {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-200px) rotate(90deg); opacity: 0; }
+}
+
+/* Typography Overrides */
+h2, h3 { letter-spacing: -0.5px; }
+.text-muted { opacity: 0.5; font-size: 13px; }
+
+/* Screens */
+.screen { display: none; animation: screenFade 0.6s ease-out; }
+.screen.active { display: block; }
+
+@keyframes screenFade {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Professional Buttons */
+.btn-glass {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    width: 100%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+}
+
+.btn-glass:active { background: rgba(255,255,255,0.2); }

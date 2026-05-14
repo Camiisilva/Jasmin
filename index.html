@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasmin — O Seu Refúgio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="mobile-shell">
+        
+        <!-- O Ciruja Observador -->
+        <div class="ciruja-mini" id="ciruja-trigger">
+            <i data-lucide="bird" style="width: 18px; color: var(--creme-warm);"></i>
+        </div>
+
+        <main class="content-wrapper">
+            
+            <!-- HOME SCREEN: O MOMENTO -->
+            <section id="home" class="screen active">
+                <div class="brand-hero">
+                    <img src="logojasmin.png" alt="Jasmin" class="logo-main">
+                    <h1>JASMIN</h1>
+                    <p>Espaço de Autocuidado</p>
+                </div>
+
+                <div class="hero-impact">
+                    <h2 style="margin-top: 20px;">Olá, Camila.</h2>
+                    <p class="text-muted" style="margin-bottom: 30px;">Seu corpo pede leveza hoje.</p>
+                </div>
+
+                <!-- Dashboard de Emoções -->
+                <div class="glass-card">
+                    <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; opacity: 0.7;">Check-in Emocional</p>
+                    <div class="mood-grid">
+                        <div class="mood-btn" data-mood="energia-alta"><i data-lucide="sun"></i></div>
+                        <div class="mood-btn" data-mood="motivada"><i data-lucide="sparkles"></i></div>
+                        <div class="mood-btn" data-mood="sensivel"><i data-lucide="flower"></i></div>
+                        <div class="mood-btn" data-mood="ansiosa"><i data-lucide="cloud-rain"></i></div>
+                        <div class="mood-btn" data-mood="cansada"><i data-lucide="moon"></i></div>
+                    </div>
+                </div>
+
+                <!-- Insights Vivos -->
+                <div class="glass-card" style="background: linear-gradient(135deg, rgba(110, 91, 140, 0.1), transparent);">
+                    <div style="display: flex; gap: 15px; align-items: flex-start;">
+                        <i data-lucide="brain" style="width: 20px; color: var(--lilac-soft);"></i>
+                        <p style="font-size: 14px; line-height: 1.6;">Você costuma dormir 45min a menos nesta fase. Que tal desacelerar às 21h?</p>
+                    </div>
+                </div>
+
+                <button class="btn-glass" id="btn-respiro" style="margin-top: 10px;">
+                    <i data-lucide="wind" style="width: 20px;"></i> Modo Respiro
+                </button>
+            </section>
+
+            <!-- CYCLE SCREEN: PREMIUM VIEW -->
+            <section id="cycle" class="screen">
+                <div class="brand-hero" style="padding-top: 20px;">
+                    <h1 style="font-size: 20px;">SAÚDE</h1>
+                </div>
+
+                <div class="glass-card cycle-premium">
+                    <div class="cycle-visual">
+                        <div class="cycle-data">
+                            <h4 style="font-size: 32px; font-weight: 800;">12</h4>
+                            <p style="font-size: 10px; font-weight: 700; opacity: 0.6;">DIA DO CICLO</p>
+                        </div>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Fase Folicular</h3>
+                    <p class="text-muted">Sua energia tende a subir hoje.</p>
+                </div>
+
+                <div class="glass-card" style="padding: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 12px; font-weight: 800; color: var(--lilac-soft);">
+                        <span>CALENDÁRIO</span>
+                        <span>MAIO 2026</span>
+                    </div>
+                    <div class="calendar-grid" id="main-calendar"></div>
+                </div>
+            </section>
+
+            <!-- DIARY SCREEN: INTROSPECÇÃO -->
+            <section id="diary" class="screen">
+                <div class="brand-hero" style="padding-top: 20px;">
+                    <h1 style="font-size: 20px;">DIÁRIO</h1>
+                </div>
+                
+                <div class="glass-card" style="min-height: 300px;">
+                    <textarea class="journal-input" placeholder="O que sua alma sente agora?" style="width: 100%; min-height: 200px; border: none; background: transparent; font-family: inherit; font-size: 16px; resize: none; outline: none; color: white; line-height: 1.8;"></textarea>
+                    <button class="btn-glass" id="save-diary" style="background: var(--purple-grey); border: none;">Guardar Memória</button>
+                </div>
+
+                <div id="garden-feedback" style="text-align: center; opacity: 0; transition: opacity 1s; margin-top: 20px;">
+                    <i data-lucide="sparkles" style="width: 20px; color: var(--lilac-soft);"></i>
+                    <p style="font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-top: 8px;">MOMENTO REGISTRADO</p>
+                </div>
+            </section>
+
+            <!-- PROFILE SCREEN -->
+            <section id="profile" class="screen">
+                <div class="brand-hero" style="padding-top: 20px;">
+                    <h1 style="font-size: 20px;">VOCÊ</h1>
+                </div>
+
+                <div class="glass-card" style="display: flex; align-items: center; gap: 20px;">
+                    <div style="width: 60px; height: 60px; background: var(--purple-grey); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.3);"><i data-lucide="user" style="color: #FFF; width: 30px;"></i></div>
+                    <div><h4 style="font-size: 18px; font-weight: 700;">Camila Silva</h4><p style="font-size: 12px; opacity: 0.5;">Deseja conectar alguém?</p></div>
+                </div>
+
+                <div class="glass-card" style="border: 1px dashed rgba(220, 207, 230, 0.3); text-align: center;">
+                    <p style="font-size: 14px; font-weight: 700; margin-bottom: 5px;">MODO COMPANHEIRO</p>
+                    <p class="text-muted" style="margin-bottom: 20px;">Conecte sua energia com alguém especial.</p>
+                    <button class="btn-glass" style="font-size: 12px; padding: 12px;">GERAR CÓDIGO</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Navbar: Vidro Reto -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-screen="home"><i data-lucide="home"></i><span>HOJE</span></div>
+            <div class="nav-item" data-screen="cycle"><i data-lucide="activity"></i><span>CICLO</span></div>
+            <div class="nav-item" data-screen="diary"><i data-lucide="pen-tool"></i><span>DIÁRIO</span></div>
+            <div class="nav-item" data-screen="profile"><i data-lucide="settings"></i><span>PERFIL</span></div>
+        </nav>
+    </div>
+
+    <!-- Ciruja Message Box (Popup Imersivo) -->
+    <div id="ciruja-box" class="glass-card" style="position: fixed; top: 100px; left: 24px; right: 24px; z-index: 2000; border-radius: 25px; display: none; animation: slideDown 0.5s ease-out; background: rgba(110, 91, 140, 0.9);">
+        <div style="display: flex; gap: 15px; align-items: flex-start;">
+            <i data-lucide="bird" style="width: 22px; flex-shrink: 0;"></i>
+            <p id="ciruja-text" style="font-size: 14px; line-height: 1.6; font-weight: 500;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
